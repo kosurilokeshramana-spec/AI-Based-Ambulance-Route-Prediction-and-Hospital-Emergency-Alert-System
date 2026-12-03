@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambulance & Hospital Console Demo | Emergency Route Intelligence</title>
+<meta name="description" content="A browser-only demonstration of a simulated ambulance dispatch workflow and hospital alert acknowledgement.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+.demo-hero{padding:44px 0 24px}.demo-hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:12px}.demo-hero .lead{font-size:15px}
+.demo-warning{display:flex;gap:14px;align-items:flex-start;padding:17px 20px;margin:10px 0 25px;border:1px solid #e7b44c;border-radius:14px;background:#fff6df;color:#624916;font-size:13px}
+.demo-warning strong{display:block;margin-bottom:3px;color:#563e0b}.demo-warning .warn-icon{font-size:19px;line-height:1}
+.demo-shell{padding:0 0 80px}.demo-grid{display:grid;grid-template-columns:minmax(300px,.83fr) minmax(400px,1.17fr);gap:20px;align-items:start}
+.demo-panel{border:1px solid var(--line);border-radius:18px;background:white;box-shadow:0 10px 34px rgba(17,38,60,.05);overflow:hidden}
+.demo-panel-head{padding:21px 23px 16px;border-bottom:1px solid var(--line)}.demo-panel-head h2{margin:0;font-size:21px}.demo-panel-head p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.demo-form{padding:22px 23px}.demo-field{display:grid;gap:7px;margin-bottom:15px}.demo-field label{font-size:12px;font-weight:700;color:var(--ink)}
+.demo-field input,.demo-field select{width:100%;height:44px;padding:0 12px;border:1px solid #cbd8dc;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.demo-field input:focus,.demo-field select:focus{outline:3px solid rgba(13,142,136,.18);border-color:var(--teal)}
+.demo-hint{margin:-6px 0 15px;color:var(--muted);font-size:11px}.demo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}.demo-actions .button{min-height:43px;padding-inline:16px}.demo-actions .button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.demo-map{position:relative;margin:19px 23px 0;height:145px;border-radius:13px;overflow:hidden;background:#142a40}
+.demo-map svg{display:block;width:100%;height:100%}.demo-map-label{position:absolute;left:10px;top:10px;padding:5px 8px;border-radius:99px;background:rgba(17,38,60,.8);color:white;font-size:9px;letter-spacing:.1em}
+.demo-results{padding:0 23px 22px}.demo-results h3{font-size:14px;letter-spacing:0;margin:16px 0 10px}
+.route-option{display:flex;justify-content:space-between;gap:15px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;margin-top:8px;font-size:12px}
+.route-option.selected{border-color:var(--teal);background:#eff8f6}.route-option strong{display:block;font-size:12px}.route-option small{color:var(--muted);font-size:10px}.route-eta{white-space:nowrap;text-align:right;font-weight:700;color:var(--teal-dark)}
+.demo-status{min-height:23px;margin:12px 0 0;color:var(--teal-dark);font-size:12px;font-weight:600}
+.alert-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid var(--line)}
+.alert-toolbar span{font-size:11px;color:var(--muted)}.text-button{border:0;background:transparent;color:var(--teal-dark);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.alert-list{display:grid;gap:12px;padding:17px}.alert-item{padding:16px;border:1px solid var(--line);border-radius:14px;background:white}.alert-item.ack{border-left:4px solid var(--teal)}.alert-item.pending{border-left:4px solid var(--coral)}
+.alert-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.alert-id{font-family:var(--display);font-weight:800;font-size:14px}
+.alert-badge{display:inline-flex;padding:5px 8px;border-radius:99px;background:#fff0ed;color:#994537;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.alert-item.ack .alert-badge{background:#e4f5f0;color:#08726f}.alert-item.closed .alert-badge{background:#edf0f2;color:#596b79}
+.alert-route{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0;padding:12px;border-radius:10px;background:#f5f8f8}
+.alert-route small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.07em}.alert-route strong{display:block;margin-top:4px;font-size:12px;overflow-wrap:anywhere}
+.alert-meta{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--muted);font-size:10px}
+.alert-actions{display:flex;gap:8px;margin-top:13px}.alert-actions button{min-height:34px;padding:0 12px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:white;font:inherit;font-size:10px;font-weight:700;cursor:pointer}.alert-actions button.secondary{background:white;color:var(--ink)}.alert-actions button:hover{border-color:var(--teal-dark);background:var(--teal-dark);color:white}
+.demo-empty{padding:32px 20px;text-align:center;color:var(--muted);font-size:12px}.demo-empty strong{display:block;margin-bottom:6px;color:var(--ink);font-size:14px}
+.demo-foot{margin-top:18px;padding:17px;border-radius:13px;background:#edf3f5;color:#506577;font-size:11px;line-height:1.65}.demo-foot strong{color:var(--ink)}
+@media(max-width:850px){.demo-grid{grid-template-columns:1fr}.demo-form-wrap{max-width:none}}
+@media(max-width:640px){.demo-hero{padding:35px 0 18px}.demo-panel-head,.demo-form{padding-inline:17px}.demo-map{margin-inline:17px}.demo-results{padding-inline:17px}.alert-list{padding:12px}.demo-warning{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav-row">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">+</span>Emergency Route Intelligence</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span> Menu</button>
+<nav class="nav" id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="safety.html">Safety</a><a class="nav-cta" href="demo.html" aria-current="page">Demo console</a></nav>
+</div></header>
+<main>
+<section class="demo-hero"><div class="wrap"><p class="eyebrow">Interactive browser demo</p><h1>Ambulance dispatch & hospital alert console</h1><p class="lead">Create a fictional test incident, see a simulated route estimate, then acknowledge it in the hospital panel.</p>
+<div class="demo-warning" role="note"><span class="warn-icon" aria-hidden="true">⚠</span><div><strong>DEMO ONLY — no live emergency service</strong>This page does not call an ambulance, send a real hospital alert, use live traffic, or share data between devices. Use fictional details only. For an emergency, contact your local emergency number.</div></div></div></section>
+<section class="demo-shell"><div class="wrap demo-grid">
+<section class="demo-panel demo-form-wrap" aria-labelledby="dispatch-title">
+<div class="demo-panel-head"><h2 id="dispatch-title">Dispatch test incident</h2><p>Enter sample journey details. Do not enter patient names or medical information.</p></div>
+<form class="demo-form" id="incident-form">
+<div class="demo-field"><label for="unit">Ambulance unit</label><input id="unit" name="unit" maxlength="24" value="DEMO-04" required autocomplete="off"></div>
+<div class="demo-field"><label for="pickup">Demo pickup point</label><input id="pickup" name="pickup" maxlength="60" value="Demo pickup point" required autocomplete="off"></div>
+<div class="demo-field"><label for="destination">Receiving hospital</label><input id="destination" name="destination" maxlength="60" value="Demo hospital" required autocomplete="off"></div>
+<div class="demo-field"><label for="priority">Dispatch priority</label><select id="priority" name="priority"><option>Priority 1</option><option>Priority 2</option><option>Priority 3</option></select></div>
+<div class="demo-field"><label for="traffic">Demo traffic scenario</label><select id="traffic" name="traffic"><option value="clear">Clear conditions</option><option value="moderate">Moderate congestion</option><option value="heavy">Heavy congestion</option></select></div>
+<p class="demo-hint">The scenario is a fixed illustration. It does not use a map, GPS, AI model, or live road feed.</p>
+<div class="demo-actions"><button class="button" type="submit">Create demo alert</button><button class="button secondary" type="button" id="sample-button">Load sample</button></div>
+<p class="demo-status" id="form-status" aria-live="polite"></p>
+</form>
+<div class="demo-map" role="img" aria-label="Illustrative route diagram, not a live map"><span class="demo-map-label">ILLUSTRATIVE ROUTE</span><svg viewBox="0 0 440 145" aria-hidden="true"><rect width="440" height="145" fill="#142a40"/><g fill="#1d3b55"><rect x="18" y="43" width="70" height="39" rx="7"/><rect x="128" y="12" width="62" height="35" rx="7"/><rect x="290" y="18" width="99" height="38" rx="7"/><rect x="304" y="91" width="80" height="35" rx="7"/><rect x="112" y="98" width="65" height="30" rx="7"/></g><path d="M0 68h440M224 0v145" stroke="#4b657b" stroke-width="11"/><path d="M44 112V68h180V30h132" fill="none" stroke="#15afa5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="112" r="8" fill="#e7b44c"/><circle cx="356" cy="30" r="10" fill="#e96c5b"/><path d="M356 24v12m-6-6h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+<div class="demo-results"><h3>Route comparison</h3><div id="route-results"><p class="small">Create a demo incident to calculate illustrative options.</p></div></div>
+</section>
+<section class="demo-panel" aria-labelledby="hospital-title">
+<div class="demo-panel-head"><h2 id="hospital-title">Hospital alert board</h2><p>Alerts created in this browser appear here for demonstration.</p></div>
+<div class="alert-toolbar"><span id="alert-count">0 test alerts</span><button class="text-button" type="button" id="clear-demo">Clear demo data</button></div>
+<div class="alert-list" id="alert-list" aria-live="polite"></div>
+<div class="demo-foot"><strong>Local-only behavior:</strong> this demo stores fictional alerts in this browser’s local storage. A dispatcher and hospital on separate devices will not see each other’s updates.</div>
+</section>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">+</span>Emergency Route Intelligence</a><p>A proposed decision support concept. This demo does not provide live routing or emergency notifications.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="how-it-works.html">How it works</a><a href="safety.html">Safety</a><a href="pilot.html">Pilot plan</a></nav></div><div class="footer-bottom"><span>Project concept · For discussion and evaluation</span><span>Do not use this demo for real emergencies.</span></div></div></footer>
+</body></html>
