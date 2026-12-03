@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency Route Intelligence | Ambulance Response Concept</title>
+  <meta name="description" content="A project concept for AI assisted ambulance route prediction and hospital emergency alerts, designed around shared information and human control.">
+  <meta property="og:title" content="Emergency Route Intelligence">
+  <meta property="og:description" content="A shared view of the emergency journey, from dispatch to hospital arrival.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav-row">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>Emergency Route Intelligence</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span> Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Overview</a><a href="how-it-works.html">How it works</a><a href="safety.html">Safety</a><a class="nav-cta" href="pilot.html">Pilot plan</a></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-copy"><p class="eyebrow">Emergency response project concept</p><h1>A clearer route from <em>dispatch</em> to care.</h1><p class="lead">A proposed intelligent, real-time healthcare and traffic management platform designed to help reduce emergency response times and improve hospital readiness.</p><div class="actions"><a class="button" href="how-it-works.html">Explore the workflow</a><a class="button secondary" href="pilot.html">View pilot approach</a></div><div class="trustline"><span class="pulse"></span>Designed for human oversight at every decision point</div></div>
+    <div class="hero-art" role="img" aria-label="Illustration of an ambulance moving along a highlighted route toward a hospital"><svg viewBox="0 0 620 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#28415a" stroke-width="1"/></pattern><linearGradient id="glow" x1="0" x2="1"><stop stop-color="#14a49b" stop-opacity=".12"/><stop offset="1" stop-color="#14a49b" stop-opacity="0"/></linearGradient></defs>
+      <rect width="620" height="430" fill="#10263d"/><rect width="620" height="430" fill="url(#grid)"/><circle cx="492" cy="198" r="180" fill="url(#glow)"/>
+      <g fill="#1b3852"><rect x="37" y="62" width="122" height="75" rx="10"/><rect x="224" y="48" width="128" height="105" rx="10"/><rect x="440" y="55" width="140" height="91" rx="10"/><rect x="45" y="270" width="124" height="96" rx="10"/><rect x="234" y="288" width="103" height="86" rx="10"/><rect x="453" y="281" width="127" height="90" rx="10"/></g>
+      <path d="M0 205h620M196 0v430M395 0v430" stroke="#3e5871" stroke-width="17"/><path d="M0 205h620M196 0v430M395 0v430" stroke="#9bb0bd" stroke-opacity=".18" stroke-width="2" stroke-dasharray="10 12"/>
+      <path d="M82 326V205h223V98h177" fill="none" stroke="#13b3a6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 326H196v-55h199v-66h87" fill="none" stroke="#e96c5b" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+      <circle cx="82" cy="326" r="15" fill="#e7b44c" stroke="#10263d" stroke-width="5"/><circle cx="482" cy="98" r="20" fill="#e96c5b" stroke="#10263d" stroke-width="5"/><path d="M482 86v24m-12-12h24" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(247 183)"><rect x="0" y="0" width="88" height="38" rx="8" fill="#fff"/><path d="M61 0h20l17 16v22H61z" fill="#e8f5f2"/><path d="M73 5h7l12 11H73z" fill="#86cfc7"/><path d="M36 8v22M25 19h22" stroke="#e96c5b" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="39" r="9" fill="#0d1d30" stroke="#d8e8eb" stroke-width="3"/><circle cx="75" cy="39" r="9" fill="#0d1d30" stroke="#d8e8eb" stroke-width="3"/></g>
+      <g fill="#bdd0d9" font-family="Arial,sans-serif" font-size="11" letter-spacing="1"><text x="56" y="356">DISPATCH</text><text x="450" y="70">RECEIVING HOSPITAL</text></g>
+      <g transform="translate(361 320)"><rect width="188" height="55" rx="12" fill="#193a52" stroke="#3e6279"/><circle cx="20" cy="19" r="5" fill="#13b3a6"/><text x="34" y="23" fill="#e5f3f1" font-family="Arial,sans-serif" font-size="11">LIVE ROUTE UPDATE</text><text x="20" y="43" fill="#9db6c5" font-family="Arial,sans-serif" font-size="10">ETA range shared with care team</text></g>
+    </svg><div class="art-caption">Illustrative project visualization</div></div>
+  </div></section>
+  <section class="section white"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The coordination gap</p><h2>One emergency. Several teams. A changing picture.</h2></div><p>Traffic shifts, vehicle constraints, and hospital readiness can change during a response. This concept connects those updates in one operational flow.</p></div>
+    <div class="grid-3">
+      <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Predict the journey</h3><p>Estimate arrival time from current road conditions and the ambulance’s live position, with uncertainty shown clearly.</p></article>
+      <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h11M4 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/></svg></div><h3>Compare feasible routes</h3><p>Rank options by expected travel time and reliability, while respecting vehicle and access constraints.</p></article>
+      <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V8l8-4 8 4v11M9 19v-6h6v6M8 9h.01M16 9h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Prepare the hospital</h3><p>Send concise arrival updates so the receiving team can acknowledge the alert and prepare according to local protocol.</p></article>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap two-col"><div><p class="eyebrow">How it fits together</p><h2>Useful signals, shared at the right moment.</h2><p class="lead">The system supports the response team with timely information. Dispatch and clinicians retain authority over routing, destination, and care decisions.</p><a class="button secondary" href="how-it-works.html">See the workflow</a></div>
+    <div class="steps"><article class="step"><div class="step-num">01</div><div><h3>Dispatch starts the response</h3><p>Incident details and the assigned ambulance establish the journey context.</p></div></article><article class="step"><div class="step-num">02</div><div><h3>Routing estimates update</h3><p>Current position and road conditions inform an ETA range and ranked options.</p></div></article><article class="step"><div class="step-num">03</div><div><h3>The hospital receives an alert</h3><p>The alert is acknowledged, updated when needed, and handled through local procedures.</p></div></article></div>
+  </div></section>
+  <section class="section white"><div class="wrap"><div class="band"><h2>Start with a safe, measurable pilot.</h2><a class="button" href="pilot.html">Explore pilot readiness</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">+</span>Emergency Route Intelligence</a><p>A proposed decision support concept for ambulance routing and hospital emergency alerts.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="how-it-works.html">How it works</a><a href="safety.html">Safety</a><a href="pilot.html">Pilot plan</a></nav></div><div class="footer-bottom"><span>Project concept · For discussion and evaluation</span><span>No operational medical or dispatch service is provided by this website.</span></div></div></footer>
+</body></html>
