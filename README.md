@@ -1,33 +1,30 @@
 # Emergency Route Intelligence
 
-A responsive project website and browser-only demo for a proposed AI assisted ambulance route prediction and hospital emergency alert system. The project explores how route estimates and arrival alerts could support coordination. It does not claim validated response-time improvements.
+A public project concept for AI assisted ambulance route prediction, hospital alerts, and workflow evaluation.
 
-## Pages
+## Website pages
 
-- `index.html` — project overview
-- `demo.html` — fictional, browser-only dispatch and hospital alert workflow
-- `how-it-works.html` — proposed workflow
-- `safety.html` — human oversight, privacy, and reliability principles
+- `index.html` — project overview and Andhra Pradesh emergency call links
+- `how-it-works.html` — proposed routing and hospital alert workflow
+- `safety.html` — human oversight, privacy, and reliability safeguards
 - `pilot.html` — phased evaluation and readiness measures
+- `demo.html` — browser-only dispatch, alert acknowledgement, and non-emergency appointment workflow demo
 
-## Interactive demo
+## Emergency contacts
 
-Open **Demo console** from the homepage. Create a fictional test incident, review the illustrative route estimate, then acknowledge or close the alert in the hospital panel. Demo records stay in that browser's local storage.
+For ambulance help in Andhra Pradesh, call **108**. The Andhra Pradesh Health Department describes 108 as a free, 24/7 emergency service. The site also links to India's unified emergency response number, **112**. These call links connect the user's phone to the number; the site does not dispatch or notify hospitals.
 
-The route times are fixed examples. The demo does not use a trained AI model, live traffic, a map, GPS, real dispatch systems, or hospital systems. It sends no messages and cannot share updates across devices. Use fictional data only.
+## Demo boundaries
+
+The demo uses fictional values and the browser's local storage. Simulated route estimates, hospital acknowledgements, and appointment requests stay on that browser. They do not use live traffic, GPS, a trained model, or real dispatch, hospital, or booking systems. No messages are sent to hospitals. Do not enter patient names, phone numbers, symptoms, or medical records.
 
 ## GitHub Pages
 
-The included GitHub Actions workflow deploys the static site on pushes to `main`. The initial deployment workflow completed successfully. The public site URL is:
+The repository's Actions workflow deploys the static site when a commit reaches `main`. The published site is:
 
 https://kosurilokeshramana-spec.github.io/AI-Based-Ambulance-Route-Prediction-and-Hospital-Emergency-Alert-System/
 
-## Run locally
+## Before operational use
 
-Open `index.html` in a browser. The site uses no build step. Google Fonts are optional; system fonts provide a fallback.
+Real hospital alerts or appointment booking require participating hospitals and emergency services to approve the workflow, provide secure integration endpoints, and review privacy, clinical, operational, and cybersecurity requirements. A static GitHub Pages site cannot securely deliver live emergency alerts. For an emergency, call 108 rather than waiting for this project.
 
-## Before any live use
-
-Real-time routing and hospital notifications require a secure backend, authenticated roles, approved location and traffic feeds, integration with dispatch and hospital systems, and operational, clinical, privacy, and cybersecurity review. GitHub Pages hosts static files only and is not a live emergency alert infrastructure.
-
-This project is not an operational medical or dispatch service. For an emergency, contact your local emergency number.

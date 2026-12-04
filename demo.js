@@ -199,10 +199,98 @@
   document.getElementById('clear-demo').addEventListener('click', () => {
     alerts = [];
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    try { localStorage.removeItem('eri-browser-demo-appointments-v1'); } catch {}
     status.textContent = 'Demo alerts cleared from this browser.';
     routeResults.innerHTML = '<p class="small">Create a demo incident to calculate illustrative options.</p>';
     render();
+    renderAppointments();
   });
 
+  const appointmentForm = document.getElementById('appointment-form');
+  const appointmentList = document.getElementById('appointment-list');
+  const appointmentStatus = document.getElementById('appointment-status');
+  const appointmentDate = document.getElementById('appointment-date');
+  const appointmentKey = 'eri-browser-demo-appointments-v1';
+  let appointments = loadAppointments();
+
+  function loadAppointments() {
+    try {
+      const value = JSON.parse(localStorage.getItem(appointmentKey) || '[]');
+      return Array.isArray(value) ? value : [];
+    } catch { return []; }
+  }
+
+  function saveAppointments() {
+    try {
+      localStorage.setItem(appointmentKey, JSON.stringify(appointments));
+      return true;
+    } catch {
+      appointmentStatus.textContent = 'This browser could not save the demo request.';
+      return false;
+    }
+  }
+
+  function renderAppointments() {
+    appointmentList.replaceChildren();
+    if (!appointments.length) {
+      const empty = document.createElement('div');
+      empty.className = 'demo-empty';
+      empty.textContent = 'No demo appointment requests yet.';
+      appointmentList.append(empty);
+      return;
+    }
+    for (const item of [...appointments].reverse()) {
+      const row = document.createElement('div');
+      row.className = 'appt-row';
+      const detail = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = item.facility;
+      const meta = document.createElement('small');
+      meta.textContent = `${item.date} · ${item.period} · ${item.state === 'acknowledged' ? 'Acknowledged in demo' : 'Awaiting demo acknowledgement'}`;
+      detail.append(title, meta);
+      row.append(detail);
+      if (item.state !== 'acknowledged') {
+        const ack = document.createElement('button');
+        ack.type = 'button';
+        ack.textContent = 'Acknowledge test request';
+        ack.addEventListener('click', () => {
+          appointments = appointments.map(request => request.id === item.id ? {...request, state:'acknowledged'} : request);
+          saveAppointments();
+          renderAppointments();
+          appointmentStatus.textContent = 'Acknowledged in this browser only. No hospital was contacted.';
+        });
+        row.append(ack);
+      }
+      appointmentList.append(row);
+    }
+  }
+
+  if (appointmentForm) {
+    const now = new Date();
+    appointmentDate.min = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    appointmentForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!appointmentForm.reportValidity()) return;
+      const date = appointmentDate.value;
+      if (date < appointmentDate.min) {
+        appointmentStatus.textContent = 'Choose today or a future date for the demo request.';
+        return;
+      }
+      const item = {
+        id:'DEMO-APPT-' + Math.random().toString(36).slice(2,7).toUpperCase(),
+        facility:document.getElementById('appointment-facility').value,
+        date,
+        period:document.getElementById('appointment-period').value,
+        state:'pending'
+      };
+      appointments.push(item);
+      saveAppointments();
+      renderAppointments();
+      appointmentStatus.textContent = 'Demo request saved in this browser. No appointment was booked and no hospital was notified.';
+    });
+  }
+
+  renderAppointments();
   render();
 })();
+
