@@ -190,7 +190,7 @@
   document.getElementById('sample-button').addEventListener('click', () => {
     document.getElementById('unit').value = 'DEMO-04';
     document.getElementById('pickup').value = 'Demo pickup point';
-    document.getElementById('destination').value = 'Demo hospital';
+    document.getElementById('destination').value = 'Government General Hospital, Vijayawada (demo only)';
     document.getElementById('priority').value = 'Priority 1';
     document.getElementById('traffic').value = 'moderate';
     status.textContent = 'Sample values loaded. Select “Create demo alert” to continue.';
